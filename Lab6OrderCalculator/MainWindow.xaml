@@ -1,0 +1,43 @@
+﻿<Window x:Class="Lab6OrderCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лаб. 6 — расчёт итога заказа (спецификация REQ)"
+        Height="500" Width="480"
+        MinHeight="380" MinWidth="420"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="#444"
+                   Text="Ввод данных по REQ-01. Расчёт по приложению А (порядок: промокод → VIP 5% от суммы позиций → доставка)."/>
+
+        <StackPanel Grid.Row="1">
+            <Label Content="Сумма позиций (subtotal):" Target="{Binding ElementName=TxtSubtotal}"/>
+            <TextBox x:Name="TxtSubtotal" Margin="0,0,0,8"/>
+
+            <Label Content="Число позиций (itemCount):" Target="{Binding ElementName=TxtItemCount}"/>
+            <TextBox x:Name="TxtItemCount" Margin="0,0,0,8"/>
+
+            <Label Content="Промокод (пусто, SALE10, FIX500 и т.д.):" Target="{Binding ElementName=TxtPromo}"/>
+            <TextBox x:Name="TxtPromo" Margin="0,0,0,8"/>
+
+            <CheckBox x:Name="ChkVip" Content="VIP-клиент" Margin="0,0,0,8"/>
+
+            <CheckBox x:Name="ChkExpress" Content="Экспресс-доставка (иначе — обычная)" Margin="0,0,0,16"/>
+
+            <Button Content="Рассчитать" Click="Calculate_Click" Padding="12,6" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+
+            <Border BorderBrush="#CCC" BorderThickness="1" Padding="12" Background="#FAFAFA">
+                <StackPanel>
+                    <TextBlock x:Name="TxtError" Foreground="#C00" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="TxtAfter" FontSize="15" Margin="0,2"/>
+                    <TextBlock x:Name="TxtDelivery" FontSize="15" Margin="0,2"/>
+                    <TextBlock x:Name="TxtTotal" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>

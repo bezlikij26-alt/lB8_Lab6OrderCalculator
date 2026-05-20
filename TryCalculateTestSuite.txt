@@ -1,0 +1,151 @@
+ЛАБОРАТОРНАЯ РАБОТА №8
+Файл: TryCalculateTestSuite.txt
+
+ТЕМА: Тест-набор для метода OrderCalculator.TryCalculate
+
+ID: TC-5-01
+Название: Нормальный расчёт без скидок
+Вход:
+subtotal = 1000
+itemCount = 2
+promo = ""
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = null
+AfterDiscounts = 1000.00
+DeliveryFee = 250.00
+Total = 1250.00
+Автотест: NoDiscounts_NormalDelivery_ReturnsCorrectTotal
+
+ID: TC-5-02
+Название: SALE10 без ограничения скидки
+Вход:
+subtotal = 1000
+itemCount = 2
+promo = "SALE10"
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = null
+AfterDiscounts = 900.00
+DeliveryFee = 250.00
+Total = 1150.00
+Автотест: Sale10_WithoutCap_ReturnsCorrectTotal
+
+ID: TC-5-03
+Название: SALE10 с ограничением скидки 500 рублей
+Вход:
+subtotal = 6000
+itemCount = 3
+promo = "SALE10"
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = null
+AfterDiscounts = 5500.00
+DeliveryFee = 0.00
+Total = 5500.00
+Автотест: Sale10_DiscountCapped_CorrectTotal
+
+ID: TC-5-04
+Название: FIX500 при достаточной сумме
+Вход:
+subtotal = 2000
+itemCount = 1
+promo = "FIX500"
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = null
+AfterDiscounts = 1500.00
+DeliveryFee = 250.00
+Total = 1750.00
+Автотест: Fix500_EnoughSubtotal_CorrectTotal
+
+ID: TC-5-05
+Название: FIX500 при недостаточной сумме
+Вход:
+subtotal = 300
+itemCount = 1
+promo = "FIX500"
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = null
+AfterDiscounts = 0.00
+DeliveryFee = 250.00
+Total = 250.00
+Автотест: Fix500_LowSubtotal_AfterDiscountsZero
+
+ID: TC-5-06
+Название: VIP-клиент
+Вход:
+subtotal = 1000
+itemCount = 2
+promo = ""
+isVip = true
+isExpress = false
+Ожидаемый результат:
+error = null
+AfterDiscounts = 950.00
+DeliveryFee = 0.00
+Total = 950.00
+Автотест: VipClient_FreeDeliveryAndDiscount
+
+ID: TC-5-07
+Название: Экспресс-доставка для не-VIP клиента
+Вход:
+subtotal = 500
+itemCount = 1
+promo = ""
+isVip = false
+isExpress = true
+Ожидаемый результат:
+error = null
+AfterDiscounts = 500.00
+DeliveryFee = 500.00
+Total = 1000.00
+Автотест: ExpressDelivery_NonVip_SubtotalBelow3000
+
+ID: TC-5-08
+Название: Ошибка при отрицательной сумме
+Вход:
+subtotal = -100
+itemCount = 1
+promo = ""
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = "Сумма позиций не может быть отрицательной."
+result = null
+Автотест: NegativeSubtotal_ReturnsError
+
+ID: TC-5-09
+Название: Ошибка при отрицательном количестве позиций
+Вход:
+subtotal = 1000
+itemCount = -1
+promo = ""
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = "Число позиций не может быть отрицательным."
+result = null
+Автотест: NegativeItemCount_ReturnsError
+
+ID: TC-5-10
+Название: Ошибка при ненулевой сумме и нулевом количестве позиций
+Вход:
+subtotal = 1000
+itemCount = 0
+promo = ""
+isVip = false
+isExpress = false
+Ожидаемый результат:
+error = "При ненулевой сумме позиций количество позиций должно быть не меньше 1."
+result = null
+Автотест: NonzeroSubtotalZeroItems_ReturnsError
+
+Вывод:
+Автоматизировать удобнее проверки метода TryCalculate, потому что они не зависят от интерфейса и имеют точные входные и выходные значения. Ручными сценариями удобнее проверять GUI: видимость полей, цвет ошибки, работу кнопки, отображение текста и поведение окна.

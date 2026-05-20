@@ -1,0 +1,97 @@
+ЛАБОРАТОРНАЯ РАБОТА №8
+Файл: BoundaryCases.txt
+
+ТЕМА: Граничные значения для subtotal и itemCount
+
+ID: TC-B1
+subtotal = -1
+itemCount = 1
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+Ошибка: "Сумма позиций не может быть отрицательной."
+
+ID: TC-B2
+subtotal = 0
+itemCount = 0
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+После скидок: 0.00
+Доставка: 250.00
+Итого: 250.00
+
+ID: TC-B3
+subtotal = 1
+itemCount = 1
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+После скидок: 1.00
+Доставка: 250.00
+Итого: 251.00
+
+ID: TC-B4
+subtotal = 2999
+itemCount = 1
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+После скидок: 2999.00
+Доставка: 250.00
+Итого: 3249.00
+
+ID: TC-B5
+subtotal = 3000
+itemCount = 1
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+После скидок: 3000.00
+Доставка: 0.00
+Итого: 3000.00
+
+ID: TC-B6
+subtotal = 3001
+itemCount = 1
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+После скидок: 3001.00
+Доставка: 0.00
+Итого: 3001.00
+
+ID: TC-B7
+subtotal = 1000000
+itemCount = 1
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+После скидок: 1000000.00
+Доставка: 0.00
+Итого: 1000000.00
+
+ID: TC-B8
+subtotal = 1000
+itemCount = -1
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+Ошибка: "Число позиций не может быть отрицательным."
+
+ID: TC-B9
+subtotal = 1000
+itemCount = 0
+promo = пусто
+isVip = false
+isExpress = false
+Ожидаемый результат:
+Ошибка: "При ненулевой сумме позиций количество позиций должно быть не меньше 1."

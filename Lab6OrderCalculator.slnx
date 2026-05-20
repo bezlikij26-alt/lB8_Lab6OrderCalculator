@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="BoundaryCases.txt" />
+    <File Path="OrderCalculator.cs" />
+    <File Path="TestCases.txt" />
+    <File Path="TryCalculateTestSuite.txt" />
+    <File Path="VerificationTable.txt" />
+  </Folder>
+  <Project Path="Lab6OrderCalculator/Lab6OrderCalculator.csproj" Id="218fe9ed-41d7-46cc-ad5c-328ac3688f07" />
+</Solution>
